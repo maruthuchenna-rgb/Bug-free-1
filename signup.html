@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign Up | Stackly Medical Diagnostic Center</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🩺</text></svg>">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/responsive.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+<style>
+/* ---- Role Toggle ---- */
+
+.logo-icons {
+    height: 45px;
+    width: auto;
+    filter: brightness(0) saturate(100%)
+            invert(43%) sepia(91%) saturate(879%)
+            hue-rotate(152deg) brightness(96%) contrast(96%);
+}
+.role-toggle-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.role-toggle-label {
+    font-size: 0.72rem;
+    font-family: var(--font-mono);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: #7FA3A9;
+}
+.role-toggle-btns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: #EDF6F7;
+    border-radius: 12px;
+    padding: 5px;
+    gap: 5px;
+    border: 1.5px solid #DDEEF0;
+}
+.role-btn {
+    padding: 13px 10px;
+    border: none;
+    border-radius: 9px;
+    background: transparent;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #7FA3A9;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    position: relative;
+    z-index: 1;
+}
+.role-btn.active {
+    background: var(--primary);
+    color: #ffffff;
+    box-shadow: 0 4px 16px rgba(12, 143, 163, 0.35);
+    transform: scale(1.03);
+}
+.role-btn:not(.active):hover {
+    background: rgba(12,143,163,0.08);
+    color: var(--primary-dark);
+}
+</style>
+</head>
+<body>
+
+<div class="auth-wrap">
+    <div class="auth-visual" data-aos="fade-right" data-aos-duration="800">
+        <img src="assets/images/clarity_nurse_patient.webp" alt="Medical professional at Stackly">
+        <div class="msg">
+            <h2>Join the Stackly<br>care network.</h2>
+            <p>Create an account to manage diagnostics, patients and reports in one place.</p>
+        </div>
+    </div>
+    <div class="auth-form-side" data-aos="fade-left" data-aos-duration="800" data-aos-delay="200">
+        <div class="auth-box">
+            <a href="index.html" class="nav-logo">
+           <img class="logo-icons" src="stackly_.webp" style="height: 45px; width: auto;">
+        </a>
+            <h1>Create your account</h1>
+            <p class="sub">Get started with Stackly Medical Diagnostic Center.</p>
+
+            <form id="signup-form" novalidate>
+                <div class="field">
+                    <label for="signup-name">Full Name</label>
+                    <input type="text" id="signup-name" required oninput="this.value = this.value.replace(/[^a-zA-Z\s]/g, '')">
+                    <span class="err-msg">Please enter your full name.</span>
+                </div>
+                <div class="field">
+                    <label for="signup-email">Email</label>
+                    <input type="email" id="signup-email" required>
+                    <span class="err-msg">Please enter a valid email.</span>
+                </div>
+                <div class="field">
+                    <label for="signup-phone">Phone</label>
+                    <input type="tel" id="signup-phone" required oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+                    <span class="err-msg">Please enter your phone number.</span>
+                </div>
+                <div class="role-toggle-group">
+                    <span class="role-toggle-label">I am a</span>
+                    <div class="role-toggle-btns" id="signupRoleToggle">
+                        <button type="button" class="role-btn active" data-role="admin">Admin</button>
+                        <button type="button" class="role-btn" data-role="doctor">Doctor / Specialist</button>
+                    </div>
+                    <input type="hidden" id="signup-role" name="role" value="admin">
+                </div>
+                <div class="field">
+                    <label for="signup-password">Password</label>
+                    <input type="password" id="signup-password" required>
+                    <span class="err-msg">Please enter a password.</span>
+                </div>
+                <div class="field">
+                    <label for="signup-confirm-password">Confirm Password</label>
+                    <input type="password" id="signup-confirm-password" required>
+                    <span class="err-msg">Passwords do not match.</span>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Create Account</button>
+            </form>
+
+            <p class="footnote">Already have an account? <a href="login.html">Login</a></p>
+        </div>
+    </div>
+</div>
+
+<script src="assets/js/auth.js"></script>
+<script>
+// Role toggle — Sign Up
+const signupToggle = document.getElementById('signupRoleToggle');
+const signupRoleInput = document.getElementById('signup-role');
+if (signupToggle) {
+    signupToggle.querySelectorAll('.role-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            signupToggle.querySelectorAll('.role-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            signupRoleInput.value = btn.dataset.role;
+        });
+    });
+}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+<script>AOS.init({ duration: 1000, once: true });</script>
+</body>
+</html>

@@ -1,0 +1,429 @@
+/* ============================================================
+   RESPONSIVE.CSS — breakpoints layered on top of style.css
+   ============================================================ */
+
+/* ---------- Laptop (≤1140px) ---------- */
+@media (max-width: 1140px){
+    .services-grid{ grid-template-columns: repeat(2,1fr); }
+    .services-grid.six{ grid-template-columns: repeat(2,1fr); }
+    .why-grid{ grid-template-columns: repeat(2,1fr); }
+    .values-grid{ grid-template-columns: repeat(2,1fr); }
+    .doctors-grid{ grid-template-columns: repeat(2,1fr); }
+    .contact-cards{ grid-template-columns: repeat(2,1fr); }
+    .gallery-grid{ grid-template-columns: repeat(3,1fr); }
+    .blog-layout{ grid-template-columns: 1fr; }
+    .blog-grid{ grid-template-columns: repeat(2,1fr); }
+}
+
+/* ---------- Tablet (≤900px) ---------- */
+@media (max-width: 900px){
+    section{ padding:70px 0; }
+
+    .nav-menu{ display:none; }
+    .nav-actions .btn-outline{ display:none; }
+    .nav-actions .btn-primary{ display:none; }
+    .hamburger{ display:flex; cursor: pointer; }
+
+    /* Hamburger Active Transform to X */
+    .hamburger.active span:nth-child(1) {
+        transform: translateY(7.5px) rotate(45deg);
+    }
+    .hamburger.active span:nth-child(2) {
+        opacity: 0;
+        transform: scaleX(0);
+    }
+    .hamburger.active span:nth-child(3) {
+        transform: translateY(-7.5px) rotate(-45deg);
+    }
+
+    .nav-backdrop {
+        position: fixed;
+        inset: 0;
+        background: rgba(15, 23, 42, 0.45);
+        backdrop-filter: blur(4px);
+        -webkit-backdrop-filter: blur(4px);
+        z-index: 999;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.3s ease;
+    }
+    .nav-backdrop.active {
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    .nav-menu.open{
+        display:flex;
+        flex-direction:column;
+        position:fixed;
+        top: 76px;
+        left: 12px;
+        right: 12px;
+        background: #fff;
+        border-radius: 20px;
+        box-shadow: 0 20px 60px rgba(0,0,0,0.18);
+        padding: 10px;
+        gap: 4px;
+        z-index: 1000;
+        animation: menuSlideDown 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .nav-menu.open a{
+        padding: 13px 18px;
+        border-radius: 12px;
+        font-size: 0.95rem;
+        font-weight: 600;
+        color: var(--dark);
+        transition: background 0.2s ease, color 0.2s ease;
+    }
+    .nav-menu.open a:hover{ background: var(--secondary); color: var(--primary-dark); }
+    .nav-menu.open a.active{ background: var(--primary); color: #fff; }
+
+    /* Mobile sign-up CTA inside menu */
+    .nav-menu.open::after {
+        content: '';
+        display: block;
+        height: 1px;
+        background: rgba(14,59,68,0.08);
+        margin: 6px 4px;
+    }
+
+    @keyframes menuSlideDown {
+        from { opacity: 0; transform: translateY(-10px) scale(0.97); }
+        to   { opacity: 1; transform: translateY(0)   scale(1); }
+    }
+
+    /* Mobile CTA block inside menu */
+    .mobile-nav-cta {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        padding: 10px 6px 6px;
+        border-top: 1px solid rgba(14,59,68,0.08);
+        margin-top: 4px;
+    }
+    .mobile-nav-cta .btn {
+        border-radius: 12px;
+        padding: 12px 18px;
+        font-size: 0.92rem;
+        justify-content: center;
+        text-align: center;
+    }
+
+    .hero{ padding:150px 0 70px; }
+    .hero .container{ grid-template-columns:1fr; }
+    .hero-visual{ order:-1; }
+    .hero-visual img{ height:340px; }
+    .hero-content p{ max-width:100%; }
+
+    .stats-grid{ grid-template-columns: repeat(2,1fr); gap:26px; }
+    .stat-item{ border-right:none; border-bottom:1px solid #EAF4F5; padding-bottom:20px; }
+
+    .split-block{ grid-template-columns:1fr; }
+    .split-block .image-col{ order:-1; }
+    .mv-grid{ grid-template-columns:1fr; }
+    .checklist-block{ grid-template-columns:1fr; }
+    .checklist-block .image-col{ order:-1; }
+
+    .blog-grid{ grid-template-columns:1fr; }
+    .contact-layout{ grid-template-columns:1fr; }
+    .form-grid{ grid-template-columns:1fr; }
+
+    .auth-wrap{ grid-template-columns:1fr; }
+    .auth-visual{ display:none; }
+
+    .cta-band{ flex-direction:column; text-align:center; padding:48px 30px; }
+
+    .footer-grid{ grid-template-columns: 1fr 1fr; gap:36px; }
+}
+
+/* ---------- Mobile (≤600px) ---------- */
+@media (max-width: 600px){
+    .container{ padding:0 18px; }
+    section{ padding:56px 0; }
+
+    .navbar .container{ padding:10px 10px 10px 16px; }
+    .nav-logo .text span{ display:none; }
+
+    /* Adjust menu panel offset for shorter navbar on small screens */
+    .nav-menu.open { top: 68px; left: 10px; right: 10px; }
+
+    h1{ font-size:2rem; }
+    h2{ font-size:1.6rem; }
+
+    .hero-btns{ flex-direction:column; }
+    .hero-btns .btn{ width:100%; }
+    .hero-visual img{ height:260px; }
+    .hero-visual .badge{ left:10px; bottom:-16px; padding:12px 14px; }
+
+    .stats-grid{ grid-template-columns:1fr 1fr; padding:26px 18px; }
+    .stat-item .count{ font-size:1.6rem; }
+
+    .services-grid, .services-grid.six, .why-grid, .values-grid,
+    .doctors-grid, .contact-cards, .mv-grid, .gallery-grid{
+        grid-template-columns:1fr;
+    }
+    .gallery-grid a:nth-child(4n+1){ grid-row: span 1; }
+    .gallery-grid a{ height:200px; }
+
+    .form-grid{ grid-template-columns:1fr; }
+    .cta-band{ padding:36px 22px; }
+    .cta-band h2{ font-size:1.5rem; }
+
+    .footer-grid{ grid-template-columns:1fr; gap:34px; text-align:left; }
+    .footer-bottom{ flex-direction:column; text-align:center; }
+
+    .auth-form-side{ padding:40px 22px; }
+    .error-page .code{ font-size:4.4rem; }
+
+    .testimonial-slide{ padding:30px 12px; }
+}
+
+
+/* ============================================================
+   RESPONSIVE DESIGN OVERRIDES FOR VIDA HOME (index.html)
+   Breakpoints: ≤1140px | ≤900px | ≤600px | ≤480px
+   ============================================================ */
+
+/* -------- Large Tablet / Small Laptop (≤1140px) -------- */
+@media (max-width: 1140px) {
+    .vida-home .hero-grid { gap: 40px; }
+    .vida-home .clarity-grid { gap: 40px; }
+    .vida-home .expert-grid { gap: 40px; }
+    .vida-home .empowering-grid { gap: 40px; }
+    .vida-home .doctors-grid { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    .vida-home .testimonials-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .vida-home .vida-footer .footer-grid { grid-template-columns: repeat(2, 1fr); gap: 40px; }
+}
+
+/* -------- Tablet (≤900px) -------- */
+@media (max-width: 900px) {
+
+    /* ---- Navbar ---- */
+    .vida-home .navbar { padding: 12px 0; }
+    .vida-home .nav-menu { display: none; }
+    .vida-home .nav-actions .btn-outline { display: none; }
+    .vida-home .nav-actions .btn-primary { display: none; }
+    .vida-home .hamburger { display: flex; cursor: pointer; }
+
+    /* CRITICAL: override higher-specificity hide so open state wins */
+    .vida-home .nav-menu.open {
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        top: 76px;
+        left: 12px;
+        right: 12px;
+        background: #fff;
+        border-radius: 20px;
+        box-shadow: 0 20px 60px rgba(0,0,0,0.18);
+        padding: 10px;
+        gap: 4px;
+        z-index: 1000;
+        animation: menuSlideDown 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .vida-home .nav-menu.open a {
+        padding: 13px 18px;
+        border-radius: 12px;
+        font-size: 0.95rem;
+        font-weight: 600;
+        color: var(--dark);
+        transition: background 0.2s ease, color 0.2s ease;
+    }
+    .vida-home .nav-menu.open a:hover { background: var(--secondary); color: var(--primary-dark); }
+    .vida-home .nav-menu.open a.active { background: var(--primary); color: #fff; }
+
+    /* ---- Section padding ---- */
+    .vida-home section { padding: 72px 0; }
+
+    /* ---- HERO ---- */
+    .vida-home .hero-vida { padding: 130px 0 0 0; }
+    .vida-home .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 36px;
+        text-align: center;
+    }
+    .vida-home .hero-visual-col { order: -1; }
+    .vida-home .hero-text-col { padding-bottom: 36px; }
+    .vida-home .hero-subtitle { margin-left: auto; margin-right: auto; }
+    .vida-home .hero-cta-wrapper { justify-content: center; }
+    .vida-home .hero-stats-row { margin: 0 auto; max-width: 360px; }
+    .vida-home .hero-pill-tag { display: none; }
+    .vida-home .hero-img-frame { height: 440px; border-radius: 20px 20px 0 0; }
+    .vida-home .hero-float-top { left: 10px; top: 16px; }
+    .vida-home .hero-float-bottom { right: 10px; bottom: 16px; }
+    .vida-home .circular-badge-widget { width: 88px; height: 88px; top: 10px; right: 14px; }
+
+    /* ---- Brand Bar ---- */
+    .vida-home .brand-flex { justify-content: center; gap: 20px; }
+
+    /* ---- Clarity Section ---- */
+    .vida-home .clarity-grid {
+        grid-template-columns: 1fr;
+        gap: 48px;
+    }
+    .vida-home .clarity-visuals {
+        order: -1;
+        height: 440px;
+        justify-content: center;
+    }
+    .vida-home .clarity-visuals .left-oval { width: 220px; height: 320px; }
+    .vida-home .clarity-visuals .right-oval { width: 200px; height: 285px; margin-top: 60px; }
+
+    /* ---- Expert Section ---- */
+    .vida-home .expert-grid {
+        grid-template-columns: 1fr;
+        gap: 48px;
+    }
+    .vida-home .expert-visuals {
+        height: 440px;
+        justify-content: center;
+    }
+    .vida-home .expert-visuals .tall-oval { width: 210px; height: 330px; }
+    .vida-home .expert-visuals .right-tall { margin-top: 80px; }
+    .vida-home .expert-stats { justify-content: center; gap: 36px; }
+
+    /* ---- Dark Services Grid ---- */
+    .vida-home .dark-services-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+
+    /* ---- Outcomes Grid ---- */
+    .vida-home .outcomes-grid { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    .vida-home .outcomes-head { text-align: center; }
+
+    /* ---- Empowering / Accordion ---- */
+    .vida-home .empowering-grid {
+        grid-template-columns: 1fr;
+        gap: 48px;
+    }
+    .vida-home .empowering-visuals {
+        order: -1;
+        height: 440px;
+        justify-content: center;
+    }
+    .vida-home .empowering-visuals .left-empower { width: 220px; height: 320px; }
+    .vida-home .empowering-visuals .right-empower { width: 200px; height: 285px; margin-top: 60px; }
+
+    /* ---- Video CTA ---- */
+    .vida-home .video-banner-frame { height: 420px; border-radius: 24px; }
+
+    /* ---- Doctors Grid ---- */
+    .vida-home .doctors-grid { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+
+    /* ---- Testimonials Grid ---- */
+    .vida-home .testimonials-grid { grid-template-columns: 1fr; gap: 20px; max-width: 580px; margin-left: auto; margin-right: auto; }
+    .vida-home .featured-testimonial { transform: none; }
+
+    /* ---- Footer ---- */
+    .vida-home .vida-footer .footer-grid { grid-template-columns: repeat(2, 1fr); gap: 40px; }
+}
+
+/* -------- Mobile (≤600px) -------- */
+@media (max-width: 600px) {
+
+    /* ---- Container padding ---- */
+    .vida-home .container { padding: 0 16px; }
+
+    /* ---- Section padding ---- */
+    .vida-home section { padding: 56px 0; }
+
+    /* ---- Navbar ---- */
+    .vida-home .navbar { padding: 10px 0; }
+    /* Correct open menu top for shorter navbar on small screens */
+    .vida-home .nav-menu.open { top: 68px; left: 10px; right: 10px; }
+
+
+    /* ---- HERO ---- */
+    .vida-home .hero-vida { padding: 100px 0 0 0; }
+    .vida-home .hero-grid { gap: 24px; }
+    .vida-home .hero-vida h1 { font-size: clamp(2rem, 7vw, 2.8rem); }
+    .vida-home .hero-text-col { padding-bottom: 24px; }
+    .vida-home .hero-img-frame { height: 300px; }
+    .vida-home .hero-float-top { display: none; }
+    .vida-home .hero-float-bottom { display: none; }
+    .vida-home .circular-badge-widget { width: 76px; height: 76px; top: 6px; right: 6px; }
+    .vida-home .circular-badge-widget text { font-size: 7px; }
+    .vida-home .hero-stats-row { max-width: 100%; padding: 12px 14px; gap: 0; }
+    .vida-home .hsp-num { font-size: 1.15rem; }
+    .vida-home .hsp-label { font-size: 0.68rem; }
+    .vida-home .hero-cta-wrapper { flex-direction: column; gap: 10px; }
+    .vida-home .hero-cta-wrapper .btn { width: 100%; text-align: center; justify-content: center; }
+
+    /* ---- Brand Bar ---- */
+    .vida-home .brand-flex {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 14px 20px;
+    }
+    .vida-home .brand-item { font-size: 0.95rem; }
+
+    /* ---- Clarity Section ---- */
+    .vida-home .clarity-visuals { height: 320px; }
+    .vida-home .clarity-visuals .left-oval { width: 150px; height: 230px; }
+    .vida-home .clarity-visuals .right-oval { width: 140px; height: 210px; margin-top: 50px; }
+    .vida-home .clarity-content h2 { font-size: 1.7rem; }
+    .vida-home .clarity-content p { font-size: 0.95rem; }
+
+    /* ---- Expert Section ---- */
+    .vida-home .expert-visuals { height: 320px; }
+    .vida-home .expert-visuals .tall-oval { width: 150px; height: 250px; }
+    .vida-home .expert-visuals .right-tall { margin-top: 60px; }
+    .vida-home .expert-content h2 { font-size: 1.7rem; }
+    .vida-home .expert-stats { flex-direction: column; gap: 16px; align-items: flex-start; }
+    .vida-home .stat-number { font-size: 2.4rem; }
+
+    /* ---- Dark Services Grid ---- */
+    .vida-home .dark-services-grid { grid-template-columns: 1fr; gap: 16px; }
+    .vida-home .dark-section-head h2 { font-size: 1.6rem; }
+    .vida-home .dark-section-head p { font-size: 0.92rem; }
+
+    /* ---- Outcomes Grid ---- */
+    .vida-home .outcomes-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .vida-home .circle-image-wrapper { width: 140px; height: 140px; }
+    .vida-home .outcome-card h3 { font-size: 0.95rem; }
+    .vida-home .outcome-card p { font-size: 0.82rem; }
+
+    /* ---- Mission Banner ---- */
+    .vida-home .mission-wrapper { padding: 0 20px; }
+    .vida-home .mission-text { font-size: 1.15rem; }
+    .vida-home .quote-brace { font-size: 3.5rem; }
+    .vida-home .left-brace { left: -5px; top: -18px; }
+    .vida-home .right-brace { right: -5px; bottom: -44px; }
+
+    /* ---- Empowering / Accordion ---- */
+    .vida-home .empowering-visuals { height: 320px; }
+    .vida-home .empowering-visuals .left-empower { width: 150px; height: 230px; }
+    .vida-home .empowering-visuals .right-empower { width: 140px; height: 210px; margin-top: 50px; }
+    .vida-home .empowering-content h2 { font-size: 1.7rem; }
+    .vida-home .accordion-header { font-size: 0.92rem; padding: 16px 18px; }
+
+    /* ---- Video CTA ---- */
+    .vida-home .video-banner-frame { height: 240px; border-radius: 18px; }
+    .vida-home .video-play-btn { width: 60px; height: 60px; }
+
+    /* ---- Doctors Grid ---- */
+    .vida-home .doctors-grid { grid-template-columns: 1fr; gap: 20px; max-width: 420px; margin-left: auto; margin-right: auto; }
+
+    /* ---- Testimonials ---- */
+    .vida-home .testimonials-grid { max-width: 100%; }
+    .vida-home .testimonial-card { padding: 24px 20px 20px; }
+    .vida-home .tcard-quote { font-size: 0.88rem; }
+
+    /* ---- Way CTA ---- */
+    .vida-home .way-wrapper h2 { font-size: 1.7rem; }
+    .vida-home .way-wrapper p { font-size: 0.95rem; }
+
+    /* ---- Footer ---- */
+    .vida-home .vida-footer .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+    .vida-home .footer-bottom-vida { flex-direction: column; text-align: center; gap: 14px; }
+    .vida-home .footer-bottom-links { justify-content: center; flex-wrap: wrap; }
+}
+
+/* -------- Very Small Mobile (≤420px) -------- */
+@media (max-width: 420px) {
+    .vida-home .outcomes-grid { grid-template-columns: 1fr; }
+    .vida-home .hero-stats-row { flex-wrap: wrap; justify-content: center; row-gap: 10px; }
+    .vida-home .hero-stat-divider { display: none; }
+    .vida-home .hero-stat-pill { flex: none; width: 40%; }
+    .vida-home .dark-service-card { padding: 20px 16px; }
+}
+
+

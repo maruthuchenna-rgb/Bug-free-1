@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Doctor Dashboard | Stackly Medical Diagnostic Center</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🩺</text></svg>">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/dashboard.css">
+<link rel="stylesheet" href="assets/css/responsive.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+<style>
+  /* ---- TAB PANEL SYSTEM ---- */
+
+  .logo-icons {
+    height: 45px;
+    width: auto;
+    filter: brightness(0) saturate(100%)
+            invert(43%) sepia(91%) saturate(879%)
+            hue-rotate(152deg) brightness(96%) contrast(96%);
+}
+  .dash-section { display: none; opacity: 0; transform: translateY(12px); transition: opacity 0.35s ease, transform 0.35s ease; }
+  .dash-section.active { display: block; opacity: 1; transform: translateY(0); }
+  .dash-nav a { transition: all 0.25s ease; }
+  .section-title { font-size: 1.5rem; font-weight: 800; margin-bottom: 6px; }
+  .section-sub { color: #5C858B; font-size: 0.9rem; margin-bottom: 28px; }
+  /* Settings form */
+  .settings-form { max-width: 560px; display: flex; flex-direction: column; gap: 22px; }
+  .settings-form .field label { font-size: 0.85rem; font-weight: 600; }
+  .settings-form .field input, .settings-form .field select { width: 100%; padding: 13px 15px; border: 1.5px solid #DDEEF0; border-radius: 12px; font-size: 0.92rem; transition: border-color 0.25s; }
+  .settings-form .field input:focus, .settings-form .field select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(20,184,212,0.12); }
+  /* Schedule grid */
+  .schedule-list { display: flex; flex-direction: column; gap: 14px; }
+  .schedule-item { background: var(--glass-bg); border: 1px solid var(--glass-border); border-radius: 14px; padding: 18px 22px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .schedule-item .time-badge { background: var(--secondary); color: var(--primary-dark); font-weight: 700; font-size: 0.85rem; padding: 6px 14px; border-radius: 999px; white-space: nowrap; }
+  .schedule-item .patient-info strong { display: block; font-size: 0.96rem; }
+  .schedule-item .patient-info span { font-size: 0.82rem; color: #5C858B; }
+</style>
+</head>
+<body class="dash-body">
+
+<div class="dash-wrap">
+  <aside class="dash-sidebar" data-aos="fade-right" data-aos-duration="600">
+    <div class="dash-logo">
+       <a href="index.html" class="nav-logo">
+           <img class="logo-icons" src="stackly_.webp" style="height: 45px; width: auto;">
+        </a><span>Doctor Panel</span></div>
+    <nav class="dash-nav">
+      <a href="#" class="active" data-tab="dashboard"><span class="ic">📊</span> Dashboard</a>
+      <a href="#" data-tab="patients"><span class="ic">🧑‍🤝‍🧑</span> My Patients</a>
+      <a href="#" data-tab="appointments"><span class="ic">📅</span> Appointments</a>
+      <a href="#" data-tab="reports"><span class="ic">📄</span> Reports</a>
+      <a href="#" data-tab="profile"><span class="ic">👤</span> Profile</a>
+    </nav>
+    <div class="logout">
+      <a href="login.html" class="logout-link"><span class="ic">↩️</span> Logout</a>
+    </div>
+  </aside>
+
+  <main class="dash-main">
+    <div class="dash-topbar" data-aos="fade-left" data-aos-duration="600" data-aos-delay="100">
+      <div class="dash-topbar-left">
+        <button class="dash-hamburger" aria-label="Toggle sidebar"><span></span><span></span><span></span></button>
+        <div>
+          <h1 id="dashPageTitle">Welcome back!</h1>
+          <p id="dashPageSub">You have 6 appointments scheduled today.</p>
+        </div>
+      </div>
+      <div class="dash-profile">
+        <div class="user-avatar-circle" id="userAvatarCircle">U</div>
+        <div>
+          <div class="name" id="profileName">User</div>
+          <div class="role" id="profileEmail" style="font-size:0.7rem;color:#7FA3A9;">Loading...</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== DASHBOARD ===== -->
+    <div class="dash-section active" id="tab-dashboard">
+      <div class="widget-grid">
+        <div class="widget-card" data-aos="fade-up" data-aos-delay="0">
+          <div class="top-row"><div class="icon-box">🧑‍🤝‍🧑</div><span class="trend up">+4</span></div>
+          <div class="value" data-target="14">0</div>
+          <div class="label">Today's Patients</div>
+        </div>
+        <div class="widget-card" data-aos="fade-up" data-aos-delay="100">
+          <div class="top-row"><div class="icon-box">📅</div><span class="trend up">+2</span></div>
+          <div class="value" data-target="6">0</div>
+          <div class="label">Appointments Today</div>
+        </div>
+        <div class="widget-card" data-aos="fade-up" data-aos-delay="200">
+          <div class="top-row"><div class="icon-box">📄</div><span class="trend up">+9</span></div>
+          <div class="value" data-target="128">0</div>
+          <div class="label">Reports Generated</div>
+        </div>
+        <div class="widget-card" data-aos="fade-up" data-aos-delay="300">
+          <div class="top-row"><div class="icon-box">⏳</div><span class="trend down">-2</span></div>
+          <div class="value" data-target="7">0</div>
+          <div class="label">Pending Reviews</div>
+        </div>
+      </div>
+
+      <div class="dash-panels">
+        <div class="panel" data-aos="fade-up" data-aos-delay="100">
+          <div class="panel-head"><h3>Appointments — This Week</h3><a href="#">Full Schedule</a></div>
+          <div class="chart-holder"><canvas id="doctorMainChart"></canvas></div>
+        </div>
+        <div class="panel" data-aos="fade-up" data-aos-delay="200">
+          <div class="panel-head"><h3>Upcoming Appointments</h3></div>
+          <div class="activity-item"><span class="dot"></span><div><p><strong>10:30 AM</strong> — Priya Raman · Cardiac ECG</p></div></div>
+          <div class="activity-item"><span class="dot"></span><div><p><strong>11:15 AM</strong> — Rohan Das · Follow-up</p></div></div>
+          <div class="activity-item"><span class="dot"></span><div><p><strong>1:00 PM</strong> — Lakshmi Iyer · Echo Test</p></div></div>
+          <div class="activity-item"><span class="dot"></span><div><p><strong>2:45 PM</strong> — Sneha Kapoor · Consultation</p></div></div>
+          <div class="activity-item"><span class="dot"></span><div><p><strong>4:00 PM</strong> — Arjun Mehta · Stress Test</p></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== MY PATIENTS ===== -->
+    <div class="dash-section" id="tab-patients" data-aos="fade-up">
+      
+      <!-- Content 1: Stats Row -->
+      <div class="widget-grid" style="margin-bottom: 24px; grid-template-columns: repeat(3, 1fr);">
+        <div class="widget-card" style="padding: 16px 20px; gap: 8px;">
+          <div class="label" style="font-size: 0.8rem; text-transform: uppercase;">Patients Under Care</div>
+          <div class="value" style="font-size: 1.5rem; color: var(--primary-dark);">14</div>
+        </div>
+        <div class="widget-card" style="padding: 16px 20px; gap: 8px;">
+          <div class="label" style="font-size: 0.8rem; text-transform: uppercase;">Critical Monitoring</div>
+          <div class="value" style="font-size: 1.5rem; color: var(--accent);">3</div>
+        </div>
+        <div class="widget-card" style="padding: 16px 20px; gap: 8px;">
+          <div class="label" style="font-size: 0.8rem; text-transform: uppercase;">Discharged Today</div>
+          <div class="value" style="font-size: 1.5rem; color: #D64F5C;">2</div>
+        </div>
+      </div>
+
+      <!-- Content 2: Split Layout (Table/Notes & Log Form) -->
+      <div class="dash-panels" style="grid-template-columns: 1.8fr 1fr; align-items: start;">
+        <div style="display: flex; flex-direction: column; gap: 24px;">
+          <div class="table-panel" style="margin-bottom: 0;">
+            <div class="panel-head"><h3>Patient Records</h3></div>
+            <table>
+              <thead><tr><th>Patient</th><th>Age</th><th>Condition</th><th>Last Visit</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td><div class="row-avatar"><img src="assets/images/dr_anjali_rao.webp" alt=""> Priya Raman</div></td><td>34</td><td>Hypertension</td><td>Jul 10, 2026</td><td><span class="pill done">Stable</span></td></tr>
+                <tr><td><div class="row-avatar"><img src="assets/images/dr_karthik_nair.webp" alt=""> Arjun Mehta</div></td><td>41</td><td>Arrhythmia</td><td>Jul 9, 2026</td><td><span class="pill pending">Monitoring</span></td></tr>
+                <tr><td><div class="row-avatar"><img src="assets/images/dr_meera_pillai.webp" alt=""> Lakshmi Iyer</div></td><td>29</td><td>Routine Checkup</td><td>Jul 8, 2026</td><td><span class="pill done">Stable</span></td></tr>
+                <tr><td><div class="row-avatar"><img src="assets/images/dr_suresh_menon.webp" alt=""> Rohan Das</div></td><td>52</td><td>Post-surgery Follow-up</td><td>Jul 6, 2026</td><td><span class="pill pending">Monitoring</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><h3>Medical Notes</h3></div>
+            <p style="font-size:.9rem;color:#5C858B;line-height:1.8; margin: 0;">Priya Raman — BP trending down after two weeks on revised medication; recommend re-check in 4 weeks. Arjun Mehta — occasional palpitations reported; scheduled for Holter monitoring next visit.</p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><h3>Log Patient Visit</h3></div>
+          <form class="settings-form" data-success-msg="Patient visit logged successfully!">
+            <div class="field">
+              <label>Select Patient</label>
+              <select required>
+                <option value="" disabled selected hidden>Select patient</option>
+                <option>Priya Raman</option>
+                <option>Arjun Mehta</option>
+                <option>Lakshmi Iyer</option>
+                <option>Rohan Das</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Blood Pressure / Pulse</label>
+              <input type="text" placeholder="e.g. 120/80 mmHg, 72 bpm" required>
+            </div>
+            <div class="field">
+              <label>Clinical Status</label>
+              <select required>
+                <option>Stable</option>
+                <option>Monitoring</option>
+                <option>Critical</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Observation & Notes</label>
+              <input type="text" placeholder="Enter patient logs/vitals details" required>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%; border: none; padding: 12px; border-radius: 12px; font-weight: 700; cursor: pointer;">Save Log Entry</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== APPOINTMENTS ===== -->
+    <div class="dash-section" id="tab-appointments" data-aos="fade-up">
+      
+      
+      <!-- Content 1: Stats Row -->
+      <div class="widget-grid" style="margin-bottom: 24px; grid-template-columns: repeat(3, 1fr);">
+        <div class="widget-card" style="padding: 16px 20px; gap: 8px;">
+          <div class="label" style="font-size: 0.8rem; text-transform: uppercase;">Remaining Today</div>
+          <div class="value" style="font-size: 1.5rem; color: var(--primary-dark);">3</div>
+        </div>
+        <div class="widget-card" style="padding: 16px 20px; gap: 8px;">
+          <div class="label" style="font-size: 0.8rem; text-transform: uppercase;">High Priority Case</div>
+          <div class="value" style="font-size: 1.5rem; color: var(--accent);">1</div>
+        </div>
+        <div class="widget-card" style="padding: 16px 20px; gap: 8px;">
+          <div class="label" style="font-size: 0.8rem; text-transform: uppercase;">Completed Rounds</div>
+          <div class="value" style="font-size: 1.5rem; color: #1F9D57;">2</div>
+        </div>
+      </div>
+
+      <!-- Content 2: Split Layout (Schedule & Block Form) -->
+      <div class="dash-panels" style="grid-template-columns: 1.8fr 1fr; align-items: start;">
+        <div class="panel" style="margin-bottom: 0;">
+          <div class="panel-head"><h3>Today's Schedule — Jul 13, 2026</h3></div>
+          <div class="schedule-list">
+            <div class="schedule-item">
+              <span class="time-badge">10:30 AM</span>
+              <div class="patient-info"><strong>Priya Raman</strong><span>Cardiac ECG · Room 3</span></div>
+              <span class="pill done">Confirmed</span>
+            </div>
+            <div class="schedule-item">
+              <span class="time-badge">11:15 AM</span>
+              <div class="patient-info"><strong>Rohan Das</strong><span>Follow-up · Room 2</span></div>
+              <span class="pill done">Confirmed</span>
+            </div>
+            <div class="schedule-item">
+              <span class="time-badge">1:00 PM</span>
+              <div class="patient-info"><strong>Lakshmi Iyer</strong><span>Echo Test · Room 5</span></div>
+              <span class="pill pending">Pending</span>
+            </div>
+            <div class="schedule-item">
+              <span class="time-badge">2:45 PM</span>
+              <div class="patient-info"><strong>Sneha Kapoor</strong><span>Consultation · Room 1</span></div>
+              <span class="pill pending">Pending</span>
+            </div>
+            <div class="schedule-item">
+              <span class="time-badge">4:00 PM</span>
+              <div class="patient-info"><strong>Arjun Mehta</strong><span>Stress Test · Room 4</span></div>
+              <span class="pill pending">Pending</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><h3>Block Availability</h3></div>
+          <form class="settings-form" data-success-msg="Schedule blocked successfully!">
+            <div class="field">
+              <label>Reason to Block</label>
+              <select required>
+                <option>Ward Rounds</option>
+                <option>Emergency Surgery</option>
+                <option>Personal Time</option>
+                <option>Out of Center Seminar</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Select Date</label>
+              <input type="date" required>
+            </div>
+            <div class="field">
+              <label>From Time</label>
+              <input type="time" required>
+            </div>
+            <div class="field">
+              <label>To Time</label>
+              <input type="time" required>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%; border: none; padding: 12px; border-radius: 12px; font-weight: 700; cursor: pointer;">Block Schedule</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== REPORTS ===== -->
+    <div class="dash-section" id="tab-reports" data-aos="fade-up">
+     
+      <!-- Content 1: Stats Row -->
+      <div class="widget-grid" style="margin-bottom: 24px; grid-template-columns: repeat(3, 1fr);">
+        <div class="widget-card" style="padding: 16px 20px; gap: 8px;">
+          <div class="label" style="font-size: 0.8rem; text-transform: uppercase;">Reports Signed</div>
+          <div class="value" style="font-size: 1.5rem; color: var(--primary-dark);">128</div>
+        </div>
+        <div class="widget-card" style="padding: 16px 20px; gap: 8px;">
+          <div class="label" style="font-size: 0.8rem; text-transform: uppercase;">Awaiting Sign-off</div>
+          <div class="value" style="font-size: 1.5rem; color: var(--accent);">7</div>
+        </div>
+        <div class="widget-card" style="padding: 16px 20px; gap: 8px;">
+          <div class="label" style="font-size: 0.8rem; text-transform: uppercase;">Critical Reports</div>
+          <div class="value" style="font-size: 1.5rem; color: #D64F5C;">2</div>
+        </div>
+      </div>
+
+      <!-- Content 2: Split Layout (Table & Sign-off Form) -->
+      <div class="dash-panels" style="grid-template-columns: 1.8fr 1fr; align-items: start;">
+        <div class="table-panel" style="margin-bottom: 0;">
+          <div class="panel-head"><h3>Reports</h3></div>
+          <table>
+            <thead><tr><th>Report ID</th><th>Patient</th><th>Test Type</th><th>Date</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td>#RPT-1041</td><td>Priya Raman</td><td>Blood Panel</td><td>Jul 13, 2026</td><td><span class="pill done">Ready</span></td></tr>
+              <tr><td>#RPT-1040</td><td>Lakshmi Iyer</td><td>Cardiac ECG</td><td>Jul 12, 2026</td><td><span class="pill done">Ready</span></td></tr>
+              <tr><td>#RPT-1039</td><td>Arjun Mehta</td><td>MRI Scan</td><td>Jul 13, 2026</td><td><span class="pill pending">In Progress</span></td></tr>
+              <tr><td>#RPT-1037</td><td>Rohan Das</td><td>Stress Test</td><td>Jul 11, 2026</td><td><span class="pill done">Ready</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><h3>Digital Sign-off</h3></div>
+          <form class="settings-form" data-success-msg="Report approved and signed successfully!">
+            <div class="field">
+              <label>Select Report ID</label>
+              <select required>
+                <option>#RPT-1039 (Arjun Mehta)</option>
+                <option>#RPT-1038 (Sneha Kapoor)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Verification Pin</label>
+              <input type="password" placeholder="••••" required minlength="4">
+            </div>
+            <div class="field">
+              <label>Clinical Notes Summary</label>
+              <input type="text" placeholder="Add diagnosis notes or comments" required>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%; border: none; padding: 12px; border-radius: 12px; font-weight: 700; cursor: pointer;">Approve & Sign Report</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== PROFILE ===== -->
+    <div class="dash-section" id="tab-profile" data-aos="fade-up">
+      
+
+      <!-- Split Layout (Profile Settings on Left, Credentials & Fees Stack on Right) -->
+      <div class="dash-panels" style="grid-template-columns: 1.2fr 1fr; align-items: start;">
+        <!-- Left Panel: Profile Settings -->
+        <div class="panel" style="margin-bottom: 0;">
+          <div class="panel-head"><h3>Profile Settings</h3></div>
+          <form class="settings-form" data-success-msg="Profile settings updated successfully!">
+            <div class="field"><label>Full Name</label><input type="text" value="Dr. Karthik Nair" oninput="this.value = this.value.replace(/[^a-zA-Z\s.]/g, '')" required></div>
+            <div class="field"><label>Email</label><input type="email" value="karthik.nair@stacklymedical.com" required></div>
+            <div class="field"><label>Phone</label><input type="tel" value="9444012345" oninput="this.value = this.value.replace(/[^0-9]/g, '')" required pattern="[0-9]{10}"></div>
+            <div class="field"><label>Specialisation</label><input type="text" value="Cardiology" required></div>
+            <div class="field"><label>Experience (Years)</label><input type="number" value="15" min="0" required></div>
+            <button type="submit" class="btn btn-primary" style="width:fit-content; border: none; padding: 12px 24px; border-radius: 12px; font-weight: 700; cursor: pointer;">Save Changes</button>
+          </form>
+        </div>
+
+        <!-- Right Panel Stack -->
+        <div style="display: flex; flex-direction: column; gap: 22px;">
+          <!-- Content 1: Medical Credentials -->
+          <div class="panel">
+            <div class="panel-head"><h3>Credentials & Licensure</h3></div>
+            <div style="font-size: 0.88rem; line-height: 1.6; display: flex; flex-direction: column; gap: 10px;">
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <strong>Medical License:</strong> 
+                <span style="font-family: monospace; font-size: 0.82rem; background: #EEF6F7; padding: 2px 8px; border-radius: 4px;">MCI-94821-A</span>
+              </div>
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <strong>Hospital Affiliation:</strong> 
+                <span style="color: #6C959B; font-size: 0.82rem;">Stackly Diagnostics</span>
+              </div>
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <strong>Board Certification:</strong> 
+                <span class="pill done" style="padding: 2px 10px; font-size: 0.72rem;">Cardiology Board (Diplomate)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Content 2: Consultation Fees & Hours -->
+          <div class="panel">
+            <div class="panel-head"><h3>Fees & Hours Settings</h3></div>
+            <form class="settings-form" style="gap: 14px;" data-success-msg="Fees and hours settings updated successfully!">
+              <div class="field" style="margin-bottom: 0;">
+                <label>Standard Consultation Fee (₹)</label>
+                <input type="number" value="800" style="padding: 8px 12px; border-radius: 8px;" min="0" required>
+              </div>
+              <div class="field" style="margin-bottom: 0;">
+                <label>Consultation Duration (Mins)</label>
+                <select style="padding: 8px 12px; border-radius: 8px;" required>
+                  <option>15 mins</option>
+                  <option selected>20 mins</option>
+                  <option>30 mins</option>
+                </select>
+              </div>
+              <button type="submit" class="btn btn-primary" style="width: fit-content; border: none; padding: 10px 20px; border-radius: 12px; font-size: 0.85rem; font-weight: 700; cursor: pointer; margin-top: 6px;">Update Settings</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<script src="assets/js/dashboard.js"></script>
+<script src="assets/js/auth.js"></script>
+<script>
+// ---- LOAD USER SESSION FROM LOCALSTORAGE ----
+(function() {
+  const raw = localStorage.getItem('stackly_user');
+  const user = raw ? JSON.parse(raw) : null;
+  const name  = user?.name  || 'Doctor';
+  const email = user?.email || '';
+  const initial = name.charAt(0).toUpperCase();
+
+  // Welcome title
+  const titleEl = document.getElementById('dashPageTitle');
+  if (titleEl) titleEl.textContent = 'Welcome back, ' + name + '!';
+
+  // Profile card
+  const profileName  = document.getElementById('profileName');
+  const profileEmail = document.getElementById('profileEmail');
+  const avatarCircle = document.getElementById('userAvatarCircle');
+  if (profileName)  profileName.textContent  = name;
+  if (profileEmail) profileEmail.textContent = email;
+  if (avatarCircle) avatarCircle.textContent = initial;
+})();
+
+// ---- DASHBOARD TAB SWITCHER ----
+const titles = {
+  dashboard:    ['Welcome back!', 'You have 6 appointments scheduled today.'],
+  patients:     ['My Patients', 'Patients currently under your care.'],
+  appointments: ['Appointments', 'Your full appointment schedule.'],
+  reports:      ['Reports', 'Review and download your diagnostic reports.'],
+  profile:      ['My Profile', 'Update your personal and professional information.'],
+};
+document.querySelectorAll('.dash-nav a[data-tab]').forEach(link => {
+  link.addEventListener('click', e => {
+    e.preventDefault();
+    const tab = link.dataset.tab;
+    document.querySelectorAll('.dash-nav a').forEach(a => a.classList.remove('active'));
+    link.classList.add('active');
+    document.querySelectorAll('.dash-section').forEach(sec => {
+      sec.classList.remove('active');
+      sec.style.display = 'none';
+    });
+    const target = document.getElementById('tab-' + tab);
+    if (target) {
+      target.style.display = 'block';
+      requestAnimationFrame(() => {
+        target.classList.add('active');
+        if (window.AOS) AOS.refresh();
+      });
+    }
+    if (titles[tab]) {
+      document.getElementById('dashPageTitle').textContent = titles[tab][0];
+      document.getElementById('dashPageSub').textContent = titles[tab][1];
+    }
+  });
+});
+// Hamburger sidebar toggle — full implementation
+const ham = document.querySelector('.dash-hamburger');
+const sidebar = document.querySelector('.dash-sidebar');
+if (ham && sidebar) {
+
+  // Create backdrop overlay
+  const backdrop = document.createElement('div');
+  backdrop.className = 'dash-backdrop';
+  document.body.appendChild(backdrop);
+
+  // iOS-safe scroll lock
+  let _scrollY = 0;
+  const lockScroll = () => {
+    _scrollY = window.scrollY;
+    document.documentElement.style.overflow = 'hidden';
+    document.body.style.overflow  = 'hidden';
+    document.body.style.position  = 'fixed';
+    document.body.style.top       = `-${_scrollY}px`;
+    document.body.style.width     = '100%';
+  };
+  const unlockScroll = () => {
+    document.documentElement.style.overflow = '';
+    document.body.style.overflow  = '';
+    document.body.style.position  = '';
+    document.body.style.top       = '';
+    document.body.style.width     = '';
+    window.scrollTo({ top: _scrollY, behavior: 'instant' });
+  };
+
+  const toggleSidebar = (forceClose = false) => {
+    const isOpen = forceClose ? false : !sidebar.classList.contains('open');
+    sidebar.classList.toggle('open', isOpen);
+    ham.classList.toggle('active', isOpen);
+    backdrop.classList.toggle('active', isOpen);
+    isOpen ? lockScroll() : unlockScroll();
+  };
+
+  ham.addEventListener('click', () => toggleSidebar());
+  backdrop.addEventListener('click', () => toggleSidebar(true));
+
+  // ESC key closes sidebar
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') toggleSidebar(true);
+  });
+
+  // Auto-close on resize to desktop
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 860) toggleSidebar(true);
+  });
+
+  // Close when nav links are clicked on mobile
+  document.querySelectorAll('.dash-nav a').forEach(a => {
+    a.addEventListener('click', () => {
+      if (window.innerWidth <= 860) toggleSidebar(true);
+    });
+  });
+}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+<script>AOS.init({ duration: 800, once: true });</script>
+</body>
+</html>

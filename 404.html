@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Page Not Found | Stackly Medical Diagnostic Center</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🩺</text></svg>">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/responsive.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+<style>
+  :root {
+    --primary-pulse: #14B8D4;
+    --pulse-bg: #0B192C;
+  }
+
+  body.error-body {
+    background-color: var(--pulse-bg);
+    background-image: 
+      radial-gradient(at 10% 20%, rgba(20, 184, 212, 0.15) 0px, transparent 50%),
+      radial-gradient(at 90% 80%, rgba(12, 143, 163, 0.15) 0px, transparent 50%);
+    overflow: hidden;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Outfit', sans-serif;
+    color: #fff;
+    margin: 0;
+  }
+
+  .error-container {
+    text-align: center;
+    padding: 40px;
+    max-width: 600px;
+    background: rgba(15, 32, 53, 0.6);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 24px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+    animation: floatCard 6s ease-in-out infinite;
+    z-index: 10;
+  }
+
+  /* Floating animation for container card */
+  @keyframes floatCard {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  /* Advanced SVG ECG Line Drawing and Beating Animation */
+  .svg-animation-box {
+    width: 180px;
+    height: 180px;
+    margin: 0 auto 24px;
+    position: relative;
+  }
+
+  .pulse-svg {
+    width: 100%;
+    height: 100%;
+    transform: scale(1.05);
+  }
+
+  .ecg-line {
+    stroke-dasharray: 1000;
+    stroke-dashoffset: 1000;
+    animation: drawPulse 4s linear infinite;
+  }
+
+  @keyframes drawPulse {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  .pulse-dot {
+    animation: pulseGlow 1.5s ease-in-out infinite;
+    transform-origin: center;
+  }
+
+  @keyframes pulseGlow {
+    0%, 100% { transform: scale(1); opacity: 0.4; }
+    50% { transform: scale(1.2); opacity: 1; filter: drop-shadow(0 0 8px var(--primary-pulse)); }
+  }
+
+  .error-container h1.code-glow {
+    font-size: 6rem;
+    font-weight: 900;
+    margin: 0;
+    line-height: 1;
+    background: linear-gradient(135deg, #fff, var(--primary-pulse));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 4px 12px rgba(20, 184, 212, 0.3));
+    letter-spacing: -2px;
+    animation: textPulse 3s ease-in-out infinite alternate;
+  }
+
+  @keyframes textPulse {
+    0% { filter: drop-shadow(0 4px 12px rgba(20, 184, 212, 0.3)); }
+    100% { filter: drop-shadow(0 4px 24px rgba(20, 184, 212, 0.6)); }
+  }
+
+  .error-container h2 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin: 12px 0 16px;
+    color: #fff;
+  }
+
+  .error-container p {
+    color: #A9CDD2;
+    font-size: 1rem;
+    line-height: 1.6;
+    margin-bottom: 32px;
+    max-width: 440px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* Button container and micro-interactions */
+  .button-group {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .btn-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 28px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    text-decoration: none;
+    border: none;
+    outline: none;
+  }
+
+  .btn-home {
+    background: linear-gradient(135deg, #14B8D4, #0891B2);
+    color: #fff;
+    box-shadow: 0 4px 14px rgba(20, 184, 212, 0.4);
+  }
+
+  .btn-home:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(20, 184, 212, 0.6);
+  }
+
+  .btn-back {
+    background: rgba(255, 255, 255, 0.08);
+    color: #A9CDD2;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+  }
+
+  .btn-back:hover {
+    background: rgba(255, 255, 255, 0.15);
+    color: #fff;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(255, 255, 255, 0.1);
+  }
+
+  /* Bubbles animation inside background */
+  .bubble {
+    position: absolute;
+    background: radial-gradient(circle, rgba(20, 184, 212, 0.1) 0%, transparent 70%);
+    border-radius: 50%;
+    z-index: 1;
+    pointer-events: none;
+    animation: floatUp 12s linear infinite;
+  }
+
+  @keyframes floatUp {
+    0% { transform: translateY(100vh) scale(0.8); opacity: 0; }
+    50% { opacity: 0.6; }
+    100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+  }
+</style>
+</head>
+<body class="error-body">
+
+<!-- Decorative Animated Bubbles -->
+<div class="bubble" style="width: 120px; height: 120px; left: 15%; animation-delay: 0s; animation-duration: 14s;"></div>
+<div class="bubble" style="width: 180px; height: 180px; left: 75%; animation-delay: 2s; animation-duration: 18s;"></div>
+<div class="bubble" style="width: 90px; height: 90px; left: 45%; animation-delay: 5s; animation-duration: 11s;"></div>
+
+<div class="error-container" data-aos="zoom-in" data-aos-duration="800">
+    <div class="svg-animation-box">
+        <!-- SVG Stethoscope & Pulse with ECG glow line -->
+        <svg class="pulse-svg" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle class="pulse-dot" cx="100" cy="100" r="82" fill="#14B8D4" fill-opacity="0.04" stroke="#14B8D4" stroke-opacity="0.1" stroke-width="1"/>
+            <circle class="pulse-dot" cx="100" cy="100" r="62" fill="#14B8D4" fill-opacity="0.06" stroke="#14B8D4" stroke-opacity="0.2" stroke-width="1.5"/>
+            <!-- Pulsing Stethoscope Icon Graphic -->
+            <path d="M100,50 C75,50 60,65 60,95 C60,115 72,130 90,138 L90,154 C90,160 94,164 100,164 C106,164 110,160 110,154 L110,138 C128,130 140,115 140,95 C140,65 125,50 100,50 Z" stroke="#14B8D4" stroke-width="3" stroke-linecap="round" fill="none"/>
+            <!-- Animated ECG Beat Line inside Stethoscope -->
+            <path class="ecg-line" d="M72,95 h20 l6,-15 8,30 6,-20 4,5 h12" fill="none" stroke="#22D3EE" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+    </div>
+    
+    <h1 class="code-glow">404</h1>
+    <h2>System Pulse Intact, Page Missing</h2>
+    <p>The page you are looking for has been moved, archived, or is temporarily out of service. Let's get you back on track.</p>
+    
+    <!-- Action buttons group -->
+    <div class="button-group">
+        <a href="index.html" class="btn-action btn-home">Back to Home</a>
+        <button onclick="window.history.back()" class="btn-action btn-back">Back to Page</button>
+    </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+<script>AOS.init({ duration: 1000, once: true });</script>
+</body>
+</html>
